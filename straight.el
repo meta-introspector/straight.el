@@ -1168,8 +1168,12 @@ If the command cannot be run or returns a nonzero exit code, throw an error."
         ;; Some programs may print to stderr even if they exit with 0.
         (let ((output (concat stdout stderr)))
           (if straight--process-trim (string-trim output) output))
-      (error "Failed to run %S; see buffer %s"
-             program straight-process-buffer))))
+      (let ((cmdline
+             (mapconcat #'shell-quote-argument (cons program args) " ")))
+        (if noninteractive
+            (error "Failed to run %S, error: %S" cmdline (string-trim stderr))
+          (error "Failed to run %S; see buffer %s"
+                 cmdline straight-process-buffer))))))
 
 (defun straight--make-mtime (mtime)
   "Ensure that the `straight--mtimes-file' for MTIME (a string) exists.
