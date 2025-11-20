@@ -164,3 +164,9 @@
   (straight-use-package-mode -1))
 
 ;;; bootstrap.el ends here
+
+(straight-use-package 'magit)
+(straight-use-package 'rustic)
+(straight-use-package 'cargo-mode)
+(straight-use-package 'lsp-mode)
+(straight-use-package 'nix-mode)
